@@ -23,8 +23,13 @@ class User < ApplicationRecord
   end
 
   before_validation :set_default_role, on: :create
+  before_validation :normalize_email
 
   private
+  def normalize_email
+    self.email = email.to_s.strip.downcase
+  end
+
   def set_default_role
     self.role ||= "member"
   end
