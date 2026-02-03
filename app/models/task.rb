@@ -12,6 +12,10 @@ class Task < ApplicationRecord
 
   before_validation :normalize_title
 
+  scope :overdue, -> { where("due_date < ? AND status != ?", Date.current, "done") }
+  scope :open, -> { where(status: %w[open in_progress blocked]) }
+  scope :by_status, ->(status) { where(status: status) }
+
   private
 
   def normalize_title

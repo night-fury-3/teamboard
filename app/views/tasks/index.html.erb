@@ -1,5 +1,13 @@
 <h1>Tasks for <%= @project.name %></h1>
 
+<p>
+  Filter:
+  <%= link_to "All", project_tasks_path(@project) %>
+  <% Task::STATUSES.each do |status| %>
+    <%= link_to status.titleize, project_tasks_path(@project, status: status) %>
+  <% end %>
+</p>
+
 <p><%= link_to "New Task", new_project_task_path(@project) %></p>
 
 <ul>
@@ -9,6 +17,7 @@
       (<%= task.status %>)
       due <%= task.due_date || "not set" %>
       — owner: <%= task.user.email %>
+      — comments: <%= task.comments.size %>
       <%= link_to "Edit", edit_task_path(task) %>
       <%= link_to "Delete", task, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
     </li>

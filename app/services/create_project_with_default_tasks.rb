@@ -12,14 +12,26 @@ class CreateProjectWithDefaultTasks
 
   def call
     project = user.projects.new(params)
-    return ServiceResult.failure(project.errors.full_messages, value: project) unless project.save
+    errors = []
 
-    DEFAULT_TASK_TITLES.each do |title|
-      task = project.tasks.new(title: title, status: "open", user: user)
-      return ServiceResult.failure(task.errors.full_messages, value: project) unless task.save
+    ActiveRecord::Base.transaction do
+      unless project.save
+        errors = project.errors.full_messages
+        raise ActiveRecord::Rollback
+      end
 
-      task.comments.create!(user: user, body: "Task created via project setup")
+      DEFAULT_TASK_TITLES.each do |title|
+        task = project.tasks.new(title: title, status: "open", user: user)
+        unless task.save
+          errors = task.errors.full_messages
+          raise ActiveRecord::Rollback
+        end
+
+        task.comments.create!(user: user, body: "Task created via project setup")
+      end
     end
+
+    return ServiceResult.failure(errors, value: project) if errors.any?
 
     ServiceResult.success(project)
   end

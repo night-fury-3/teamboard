@@ -8,7 +8,7 @@ class ProjectsController < ApplicationController
 
   def show
     authorize @project
-    @tasks = policy_scope(Task).where(project: @project).includes(:user)
+    @tasks = policy_scope(Task).where(project: @project).includes(:user, :comments)
   end
 
   def new

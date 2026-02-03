@@ -4,7 +4,8 @@ class TasksController < ApplicationController
   before_action :set_task, only: %i[show edit update destroy close]
 
   def index
-    @tasks = policy_scope(Task).where(project: @project).includes(:user)
+    @tasks = policy_scope(Task).where(project: @project).includes(:user, :comments)
+    @tasks = @tasks.by_status(params[:status]) if params[:status].present?
   end
 
   def show
