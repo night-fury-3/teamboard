@@ -1,0 +1,13 @@
+<h1>Projects</h1>
+
+<p><%= link_to "New Project", new_project_path %></p>
+
+<ul>
+  <% @projects.each do |p| %>
+    <li>
+      <%= link_to p.name, p %>
+      <%= link_to "Edit", edit_project_path(p) %>
+      <%= link_to "Delete", p, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>

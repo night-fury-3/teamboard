@@ -3,4 +3,28 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
+  
+  has_many :projects, dependent: :destroy
+  
+  ROLES = %w[admin manager member].freeze
+
+  def admin?
+    role == "admin"
+  end
+
+  def manager?
+    role == "manager"
+  end
+
+  def member?
+    role == "member" || role.blank?
+  end
+
+  before_validation :set_default_role, on: :create
+
+  private
+  def set_default_role
+    self.role ||= "member"
+  end
+
 end
