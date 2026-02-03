@@ -9,6 +9,12 @@ class ProjectsController < ApplicationController
   def show
     authorize @project
     @tasks = policy_scope(Task).where(project: @project).includes(:user, :comments)
+    @task_stats = Rails.cache.fetch(["project", @project.id, "task-stats", @project.updated_at]) do
+      {
+        open: @project.tasks.open.count,
+        overdue: @project.tasks.overdue.count
+      }
+    end
   end
 
   def new

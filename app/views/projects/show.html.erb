@@ -1,21 +1,31 @@
-<h1><%= @project.name %></h1>
-<p><%= @project.description %></p>
-<p>Owner: <%= @project.user.email %></p>
+<% cache @project do %>
+  <h1><%= @project.name %></h1>
+  <p><%= @project.description %></p>
+  <p>Owner: <%= @project.user.email %></p>
 
-<h2>Tasks</h2>
-<p><%= link_to "View all tasks", project_tasks_path(@project) %></p>
-<p><%= link_to "New task", new_project_task_path(@project) %></p>
+  <h2>Task Stats</h2>
+  <p>Open tasks: <%= @task_stats[:open] %></p>
+  <p>Overdue tasks: <%= @task_stats[:overdue] %></p>
 
-<ul>
-  <% @tasks.each do |task| %>
-    <li>
-      <%= link_to task.title, task %>
-      (<%= task.status %>) — owner: <%= task.user.email %>
-    </li>
+  <h2>Tasks</h2>
+  <p><%= link_to "View all tasks", project_tasks_path(@project) %></p>
+  <p><%= link_to "New task", new_project_task_path(@project) %></p>
+
+  <% cache [@project, "tasks"] do %>
+    <ul>
+      <% @tasks.each do |task| %>
+        <% cache task do %>
+          <li>
+            <%= link_to task.title, task %>
+            (<%= task.status %>) — owner: <%= task.user.email %>
+          </li>
+        <% end %>
+      <% end %>
+    </ul>
   <% end %>
-</ul>
 
-<p>
-  <%= link_to "Back", projects_path %>
-  <%= link_to "Edit", edit_project_path(@project) %>
-</p>
+  <p>
+    <%= link_to "Back", projects_path %>
+    <%= link_to "Edit", edit_project_path(@project) %>
+  </p>
+<% end %>
