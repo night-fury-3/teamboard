@@ -1,0 +1,18 @@
+<h1>Tasks for <%= @project.name %></h1>
+
+<p><%= link_to "New Task", new_project_task_path(@project) %></p>
+
+<ul>
+  <% @tasks.each do |task| %>
+    <li>
+      <%= link_to task.title, task %>
+      (<%= task.status %>)
+      due <%= task.due_date || "not set" %>
+      — owner: <%= task.user.email %>
+      <%= link_to "Edit", edit_task_path(task) %>
+      <%= link_to "Delete", task, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= link_to "Back to Project", @project %></p>

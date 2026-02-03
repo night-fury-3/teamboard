@@ -1,0 +1,25 @@
+<h1><%= @task.title %></h1>
+
+<p>Status: <%= @task.status %></p>
+<p>Due date: <%= @task.due_date || "not set" %></p>
+<p>Owner: <%= @task.user.email %></p>
+<p>Project: <%= link_to @task.project.name, @task.project %></p>
+
+<p>
+  <%= link_to "Edit", edit_task_path(@task) %>
+  <%= link_to "Back to Tasks", project_tasks_path(@task.project) %>
+</p>
+
+<h2>Comments</h2>
+<p><%= link_to "Add Comment", new_task_comment_path(@task) %></p>
+
+<ul>
+  <% @comments.each do |comment| %>
+    <li>
+      <strong><%= comment.user.email %>:</strong>
+      <%= comment.body %>
+      <%= link_to "Edit", edit_comment_path(comment) %>
+      <%= link_to "Delete", comment, data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+    </li>
+  <% end %>
+</ul>

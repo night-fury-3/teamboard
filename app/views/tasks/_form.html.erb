@@ -1,0 +1,18 @@
+<%= form_with model: [(@project || @task.project), @task] do |f| %>
+  <% if @task.errors.any? %>
+    <div>
+      <h2><%= pluralize(@task.errors.count, "error") %> prevented this task from saving:</h2>
+      <ul>
+        <% @task.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p><%= f.label :title %><br><%= f.text_field :title %></p>
+  <p><%= f.label :status %><br><%= f.select :status, Task::STATUSES %></p>
+  <p><%= f.label :due_date %><br><%= f.date_field :due_date %></p>
+
+  <%= f.submit %>
+<% end %>

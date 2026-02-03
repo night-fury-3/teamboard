@@ -5,6 +5,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
   
   has_many :projects, dependent: :destroy
+  has_many :tasks, dependent: :destroy
+  has_many :comments, dependent: :destroy
   
   ROLES = %w[admin manager member].freeze
 
