@@ -24,6 +24,7 @@ class User < ApplicationRecord
 
   before_validation :set_default_role, on: :create
   before_validation :normalize_email
+  after_commit :enqueue_welcome_email, on: :create
 
   private
   def normalize_email
@@ -32,6 +33,10 @@ class User < ApplicationRecord
 
   def set_default_role
     self.role ||= "member"
+  end
+
+  def enqueue_welcome_email
+    WelcomeEmailJob.perform_later(id)
   end
 
 end

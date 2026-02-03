@@ -3,6 +3,11 @@ Rails.application.routes.draw do
   get "dashboard/index"
   devise_for :users
 
+  authenticate :user, ->(user) { user.admin? } do
+    require "sidekiq/web"
+    mount Sidekiq::Web => "/sidekiq"
+  end
+
   resources :projects do
     resources :tasks, shallow: true do
       resources :comments, shallow: true, only: %i[new create edit update destroy]

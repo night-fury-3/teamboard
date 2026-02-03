@@ -23,6 +23,7 @@ class TasksController < ApplicationController
     authorize @task
 
     if @task.save
+      TaskAssignmentNotificationJob.perform_later(@task.id)
       redirect_to @task, notice: "Task created"
     else
       render :new, status: :unprocessable_entity
