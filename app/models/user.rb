@@ -7,6 +7,7 @@ class User < ApplicationRecord
   has_many :projects, dependent: :destroy
   has_many :tasks, dependent: :destroy
   has_many :comments, dependent: :destroy
+  has_many :task_audit_logs, dependent: :destroy
   
   ROLES = %w[admin manager member].freeze
 

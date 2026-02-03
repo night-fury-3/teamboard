@@ -10,6 +10,9 @@ Rails.application.routes.draw do
 
   resources :projects do
     resources :tasks, shallow: true do
+      member do
+        patch :close
+      end
       resources :comments, shallow: true, only: %i[new create edit update destroy]
     end
   end

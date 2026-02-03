@@ -17,12 +17,14 @@ class ProjectsController < ApplicationController
   end
 
   def create
-    @project = current_user.projects.new(project_params)
+    result = CreateProjectWithDefaultTasks.call(user: current_user, params: project_params)
+    @project = result.value
     authorize @project
 
-    if @project.save
+    if result.success?
       redirect_to @project, notice: "Project created"
     else
+      flash.now[:alert] = result.errors.join(", ")
       render :new, status: :unprocessable_entity
     end
   end

@@ -7,6 +7,9 @@
 
 <p>
   <%= link_to "Edit", edit_task_path(@task) %>
+  <% if @task.status != "done" %>
+    <%= link_to "Close Task", close_task_path(@task), data: { turbo_method: :patch, turbo_confirm: "Mark this task as done?" } %>
+  <% end %>
   <%= link_to "Back to Tasks", project_tasks_path(@task.project) %>
 </p>
 

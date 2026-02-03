@@ -3,6 +3,7 @@ class Task < ApplicationRecord
   belongs_to :user
 
   has_many :comments, dependent: :destroy
+  has_many :task_audit_logs, dependent: :destroy
 
   STATUSES = %w[open in_progress blocked done].freeze
 
@@ -10,15 +11,10 @@ class Task < ApplicationRecord
   validates :status, presence: true, inclusion: { in: STATUSES }
 
   before_validation :normalize_title
-  after_create :add_system_comment
 
   private
 
   def normalize_title
     self.title = title.to_s.strip.squish
-  end
-
-  def add_system_comment
-    comments.create!(user: user, body: "Task created")
   end
 end
